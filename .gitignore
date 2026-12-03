@@ -1,0 +1,12 @@
+
+*.gguf
+.DS_Store
+EOF
+*.csv
+*.txt
+
+# Claude Code skills (third-party, PolyForm licence)
+.claude/skills/
+
+# Xcode per-user state
+xcuserdata/
