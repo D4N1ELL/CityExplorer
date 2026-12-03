@@ -10,3 +10,7 @@ EOF
 
 # Xcode per-user state
 xcuserdata/
+
+# Swift Package Manager (domain tests)
+.build/
+.swiftpm/

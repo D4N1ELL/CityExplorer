@@ -1,0 +1,29 @@
+import Observation
+import SwiftUI
+
+/// Settings that several screens react to at once (theme, units,
+/// notifications). Backed by `AppPreferences`.
+@MainActor
+@Observable
+final class AppSettings {
+    @ObservationIgnored private let preferences: AppPreferences
+
+    var themeID: String { didSet { preferences.mapThemeID = themeID } }
+    var distanceUnit: DistanceUnit { didSet { preferences.distanceUnit = distanceUnit } }
+    var notifyNewRegions: Bool { didSet { preferences.notifyNewRegions = notifyNewRegions } }
+    var notifyAchievements: Bool { didSet { preferences.notifyAchievements = notifyAchievements } }
+    var weeklySummary: Bool { didSet { preferences.weeklySummary = weeklySummary } }
+    var onboardingCompleted: Bool { didSet { preferences.onboardingCompleted = onboardingCompleted } }
+
+    init(preferences: AppPreferences) {
+        self.preferences = preferences
+        themeID = preferences.mapThemeID
+        distanceUnit = preferences.distanceUnit
+        notifyNewRegions = preferences.notifyNewRegions
+        notifyAchievements = preferences.notifyAchievements
+        weeklySummary = preferences.weeklySummary
+        onboardingCompleted = preferences.onboardingCompleted
+    }
+
+    var theme: any MapThemeFactory { MapThemes.factory(id: themeID) }
+}
