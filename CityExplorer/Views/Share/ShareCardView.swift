@@ -18,7 +18,7 @@ struct ShareCardView: View {
                 if let card = model.card {
                     ShareCardImage(card: card)
                 } else {
-                    RoundedRectangle(cornerRadius: 28).fill(.white.opacity(0.5)).frame(height: 420).overlay(ProgressView())
+                    RoundedRectangle(cornerRadius: 28).fill(Palette.paper.opacity(0.5)).frame(height: 420).overlay(ProgressView())
                 }
             }
             .frame(maxWidth: .infinity)
@@ -78,7 +78,7 @@ struct ShareCardView: View {
     @MainActor
     private func render() {
         guard let card = model.card else { return }
-        let renderer = ImageRenderer(content: ShareCardImage(card: card).frame(width: 340).padding(10))
+        let renderer = ImageRenderer(content: ShareCardImage(card: card).frame(width: 340).padding(10).environment(\.colorScheme, .light))
         renderer.scale = 3
         rendered = renderer.uiImage
     }
@@ -140,7 +140,9 @@ struct ShareCardImage: View {
         }
         .padding(14)
         .background(RoundedRectangle(cornerRadius: 28, style: .continuous).fill(isNight ? Color(hex: 0x1E1813) : Color(hex: 0xF7F5F1)))
-        .shadow(color: Palette.oak.opacity(0.12), radius: 20, y: 10)
+        .shadow(color: Palette.oakFixed.opacity(0.12), radius: 20, y: 10)
+        // The card is an image with its own look; it doesn't follow Dark Mode.
+        .environment(\.colorScheme, .light)
     }
 
     private var badge: some View {

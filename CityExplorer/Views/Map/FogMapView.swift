@@ -287,17 +287,16 @@ final class PositionMarkerView: MKAnnotationView {
 /// A light glass pill with a district name and percentage.
 final class DistrictLabelView: MKAnnotationView {
     static let reuseID = "district"
-    private let blur = UIVisualEffectView(effect: UIBlurEffect(style: .systemUltraThinMaterialLight))
+    private let blur = UIVisualEffectView(effect: UIBlurEffect(style: .systemUltraThinMaterial))
     private let label = UILabel()
 
     override init(annotation: (any MKAnnotation)?, reuseIdentifier: String?) {
         super.init(annotation: annotation, reuseIdentifier: reuseIdentifier)
         blur.clipsToBounds = true
-        blur.layer.borderColor = UIColor.white.withAlphaComponent(0.7).cgColor
         blur.layer.borderWidth = 1
-        blur.contentView.backgroundColor = UIColor.white.withAlphaComponent(0.35)
+        blur.contentView.backgroundColor = UIColor { $0.userInterfaceStyle == .dark ? UIColor(hex: 0x4A3D33, alpha: 0.35) : UIColor(white: 1, alpha: 0.35) }
         label.font = Outfit.uiFont(size: 13, weight: 500)
-        label.textColor = UIColor(hex: 0x3A2A1F)
+        label.textColor = UIColor { $0.userInterfaceStyle == .dark ? UIColor(hex: 0xEFE6DC) : UIColor(hex: 0x3A2A1F) }
         addSubview(blur)
         blur.contentView.addSubview(label)
         displayPriority = .defaultHigh
@@ -308,6 +307,7 @@ final class DistrictLabelView: MKAnnotationView {
 
     func configure(text: String) {
         label.text = text
+        blur.layer.borderColor = (traitCollection.userInterfaceStyle == .dark ? UIColor(white: 1, alpha: 0.12) : UIColor(white: 1, alpha: 0.7)).cgColor
         accessibilityLabel = text
         isAccessibilityElement = true
         accessibilityTraits = .button

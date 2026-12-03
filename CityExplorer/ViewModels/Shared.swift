@@ -61,7 +61,17 @@ final class TabRouter {
     }
 }
 
+/// Country names are stored in English (stable grouping); show them in the
+/// interface language when the ISO code is known (NFR-14).
+func displayCountryName(code: String?, fallback: String) -> String {
+    code.flatMap { Locale.current.localizedString(forRegionCode: $0) } ?? fallback
+}
+
 extension RegionHierarchy {
+    func countryCode(ofCity name: String) -> String? {
+        countries.first { $0.cities.contains { $0.name == name } }?.code
+    }
+
     /// The city with the most tiles: the user's home city.
     var homeCityName: String? {
         countries.flatMap(\.cities).max { $0.allTiles.count < $1.allTiles.count }?.name

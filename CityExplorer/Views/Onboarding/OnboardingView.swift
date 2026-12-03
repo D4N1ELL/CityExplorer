@@ -4,12 +4,14 @@ import SwiftUI
 struct OnboardingView: View {
     @State var model: OnboardingViewModel
     let onFinish: () -> Void
+    @Environment(\.colorScheme) private var colorScheme
 
     var body: some View {
         ZStack(alignment: .bottom) {
             // A sample revealed trail behind the card.
             GeometryReader { proxy in
-                let preview = FogSnapshot.preview(style: StoneThemeFactory().makeFogStyle())
+                let theme: any MapThemeFactory = colorScheme == .dark ? NightThemeFactory() : StoneThemeFactory()
+                let preview = FogSnapshot.preview(style: theme.makeFogStyle())
                 FogCanvasView(snapshot: preview.0, region: rotatedRegion(preview.1, size: proxy.size))
             }
             .ignoresSafeArea()
@@ -56,7 +58,7 @@ struct OnboardingView: View {
                                 }
                                 .foregroundStyle(Palette.oak)
                                 .padding(.horizontal, 12).padding(.vertical, 8)
-                                .background(Capsule().fill(.white.opacity(0.55)))
+                                .background(Capsule().fill(Palette.paper.opacity(0.55)))
                             }
                         }
                         Spacer(minLength: 0)

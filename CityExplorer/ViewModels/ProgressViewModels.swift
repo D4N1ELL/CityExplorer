@@ -60,7 +60,7 @@ final class StatisticsViewModel {
         let counts = timeline.tilesPerWeek(dates: stats.discoveryDates, weeks: 8)
         let best = counts.map(\.tileCount).max() ?? 0
         weeks = counts.enumerated().map { index, week in
-            WeekBar(start: week.weekStart, label: "W\(calendar.component(.weekOfYear, from: week.weekStart))", count: week.tileCount,
+            WeekBar(start: week.weekStart, label: String(localized: "W\(calendar.component(.weekOfYear, from: week.weekStart))", comment: "Short week-number label on the chart"), count: week.tileCount,
                     isCurrent: index == counts.count - 1, isBest: best > 0 && week.tileCount == best && index != counts.count - 1)
         }
 
@@ -121,11 +121,11 @@ final class AchievementsViewModel {
         switch achievement.definition.rule {
         case .districtShare(let target):
             let place = achievement.subject ?? String(localized: "Any district")
-            return "\(place) · \(Format.percentNumber(achievement.current, decimals: 0)) of \(Format.percentNumber(target, decimals: 0))%"
+            return String(localized: "\(place) · \(Format.percentNumber(achievement.current, decimals: 0)) of \(Format.percentNumber(target, decimals: 0))%")
         case .streak:
             return String(localized: "\(Int(achievement.current)) of \(Int(achievement.target)) days")
         default:
-            return "\(Format.count(Int(achievement.current))) of \(Format.count(Int(achievement.target)))"
+            return String(localized: "\(Format.count(Int(achievement.current))) of \(Format.count(Int(achievement.target)))")
         }
     }
 }

@@ -57,7 +57,7 @@ private struct PermissionRow: View {
                 .font(.system(size: 17))
                 .foregroundStyle(Palette.oak)
                 .frame(width: 44, height: 44)
-                .background(Circle().fill(highlighted ? Palette.orange.opacity(0.3) : .white.opacity(0.6)))
+                .background(Circle().fill(highlighted ? Palette.orange.opacity(0.3) : Palette.paper.opacity(0.6)))
             VStack(alignment: .leading, spacing: 4) {
                 HStack(alignment: .firstTextBaseline) {
                     Text(title).outfit(17, weight: 500).foregroundStyle(Palette.oak)

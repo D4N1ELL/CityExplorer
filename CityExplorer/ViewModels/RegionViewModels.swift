@@ -60,7 +60,7 @@ final class AreaDetailViewModel {
         let tile = grid.tile(containing: c)
         if let city = hierarchy.countries.flatMap(\.cities).first(where: { $0.allTiles.contains { $0.id == tile } }) {
             let progress = city.accept(ExploredPercentageVisitor())
-            state = .loaded(Details(title: city.name, subtitle: city.countryName, fraction: progress.fraction,
+            state = .loaded(Details(title: city.name, subtitle: displayCountryName(code: hierarchy.countryCode(ofCity: city.name), fallback: city.countryName), fraction: progress.fraction,
                                     exploredKm2: progress.exploredKm2, tileCount: progress.tileCount,
                                     firstDiscovered: progress.firstDiscoveredAt, lastVisit: progress.lastVisitedAt, cityName: city.name))
             return
@@ -137,7 +137,7 @@ final class CitiesViewModel {
                 return Row(name: city.name, lastVisit: progress.lastVisitedAt ?? .distantPast, fraction: progress.fraction,
                            exploredKm2: progress.exploredKm2, outline: outline(of: city.allTiles))
             }
-            return rows.isEmpty ? nil : Section(country: country.name, rows: sorted(rows))
+            return rows.isEmpty ? nil : Section(country: displayCountryName(code: country.code, fallback: country.name), rows: sorted(rows))
         }
         built.sort { a, b in
             switch sort {
@@ -227,7 +227,7 @@ final class CityDetailViewModel {
     func load() async {
         guard let hierarchy = try? await regions.regionHierarchy(), let city = hierarchy.city(named: cityName) else { return }
         let progress = city.accept(ExploredPercentageVisitor())
-        countryName = city.countryName
+        countryName = displayCountryName(code: hierarchy.countryCode(ofCity: cityName), fallback: city.countryName)
         isHomeCity = hierarchy.homeCityName == cityName
         fraction = progress.fraction
         exploredKm2 = progress.exploredKm2

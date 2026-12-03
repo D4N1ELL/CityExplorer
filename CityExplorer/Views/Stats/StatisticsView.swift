@@ -192,7 +192,7 @@ struct AchievementBadge: View {
             .frame(width: size, height: size)
             .background {
                 if circular {
-                    Circle().fill(locked ? Palette.oakMuted.opacity(0.12) : tint).overlay(Circle().strokeBorder(.white, lineWidth: 2))
+                    Circle().fill(locked ? Palette.oakMuted.opacity(0.12) : tint).overlay(Circle().strokeBorder(Palette.paper, lineWidth: 2))
                 } else {
                     RoundedRectangle(cornerRadius: size * 0.28, style: .continuous).fill(locked ? Palette.oakMuted.opacity(0.12) : tint)
                 }

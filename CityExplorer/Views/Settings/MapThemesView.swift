@@ -39,12 +39,12 @@ private struct ThemeCard: View {
                     Spacer()
                     HStack(spacing: -6) {
                         ForEach(Array(theme.makePalette().swatches.enumerated()), id: \.offset) { _, color in
-                            Circle().fill(color).frame(width: 24, height: 24).overlay(Circle().strokeBorder(.white, lineWidth: 1.5))
+                            Circle().fill(color).frame(width: 24, height: 24).overlay(Circle().strokeBorder(Palette.paper, lineWidth: 1.5))
                         }
                     }
                     ZStack {
-                        Circle().fill(isSelected ? Palette.oak : .white.opacity(0.7)).frame(width: 40, height: 40)
-                        if isSelected { Image(systemName: "checkmark").foregroundStyle(.white) }
+                        Circle().fill(isSelected ? Palette.oak : Palette.paper.opacity(0.7)).frame(width: 40, height: 40)
+                        if isSelected { Image(systemName: "checkmark").foregroundStyle(Palette.onOak) }
                     }
                     .padding(.leading, 10)
                 }

@@ -26,7 +26,6 @@ struct RootView: View {
             await DebugSupport.prepare(container)
         }
         #endif
-        .preferredColorScheme(.light)
         .tint(Palette.oak)
     }
 }
@@ -78,7 +77,6 @@ struct MainTabView: View {
         }
         .environment(router)
         .environment(container.settings)
-        .onChange(of: container.settings.themeID) { mapModel.applyTheme() }
         .task {
             container.achievementMonitor.start()
             #if DEBUG
@@ -119,7 +117,7 @@ struct FloatingTabBar: View {
                 } label: {
                     Text(title(tab))
                         .outfit(16, weight: selection == tab ? 500 : 400, relativeTo: .body)
-                        .foregroundStyle(selection == tab ? .white : Palette.oak)
+                        .foregroundStyle(selection == tab ? Palette.onOak : Palette.oak)
                         .frame(maxWidth: .infinity, minHeight: 48)
                         .background {
                             if selection == tab { Capsule().fill(Palette.oak) }

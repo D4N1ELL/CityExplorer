@@ -87,7 +87,7 @@ struct SettingsView: View {
                 Button { Task { await model.togglePause() } } label: {
                     Label(model.isRecording ? "Pause" : "Resume", systemImage: model.isRecording ? "pause" : "play")
                         .outfit(15, weight: 500)
-                        .foregroundStyle(model.isRecording ? .white : Palette.oak)
+                        .foregroundStyle(model.isRecording ? Palette.onOak : Palette.oakFixed)
                         .padding(.horizontal, 18).frame(height: 46)
                         .background(Capsule().fill(model.isRecording ? Palette.oak : Palette.orange))
                 }

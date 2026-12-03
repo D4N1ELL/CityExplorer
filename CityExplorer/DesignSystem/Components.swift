@@ -23,8 +23,9 @@ struct PillButtonStyle: ButtonStyle {
 
     private var foreground: Color {
         switch kind {
-        case .oak: .white
-        case .orange, .glass: Palette.oak
+        case .oak: Palette.onOak
+        case .orange: Palette.oakFixed
+        case .glass: Palette.oak
         case .outlineAlert: Palette.alertRed
         }
     }
@@ -33,7 +34,7 @@ struct PillButtonStyle: ButtonStyle {
         switch kind {
         case .oak: Capsule().fill(Palette.oak)
         case .orange: Capsule().fill(Palette.orange)
-        case .glass: Capsule().fill(.white.opacity(0.5)).overlay(Capsule().strokeBorder(.white.opacity(0.8)))
+        case .glass: Capsule().fill(Palette.paper.opacity(0.5)).overlay(Capsule().strokeBorder(Palette.glassBorder))
         case .outlineAlert: Capsule().strokeBorder(Palette.alertRed, lineWidth: 1.2)
         }
     }
@@ -52,7 +53,7 @@ struct RoundIconButton: View {
         Button(action: action) {
             Image(systemName: systemImage)
                 .font(.system(size: size * 0.36, weight: .regular))
-                .foregroundStyle(fill == .oak ? .white : Palette.oak)
+                .foregroundStyle(fill == .oak ? Palette.onOak : fill == .orange ? Palette.oakFixed : Palette.oak)
                 .frame(width: size, height: size)
                 .background {
                     switch fill {
@@ -97,7 +98,7 @@ struct PillPicker<Option: Hashable>: View {
                             Text(subtitle).outfit(11, weight: 400, relativeTo: .caption2).opacity(0.75)
                         }
                     }
-                    .foregroundStyle(selected ? .white : Palette.oak)
+                    .foregroundStyle(selected ? Palette.onOak : Palette.oak)
                     .padding(.horizontal, text.subtitle == nil ? 16 : 8)
                     .padding(.vertical, text.subtitle == nil ? 10 : 9)
                     .frame(maxWidth: text.subtitle == nil ? nil : .infinity)
@@ -109,7 +110,7 @@ struct PillPicker<Option: Hashable>: View {
             }
         }
         .padding(4)
-        .background(Capsule().fill(.white.opacity(0.45)))
+        .background(Capsule().fill(Palette.paper.opacity(0.45)))
     }
 }
 
@@ -275,7 +276,7 @@ struct GlassRow<Trailing: View>: View {
                 .font(.system(size: 17))
                 .foregroundStyle(Palette.oak)
                 .frame(width: 40, height: 40)
-                .background(RoundedRectangle(cornerRadius: 12, style: .continuous).fill(.white.opacity(0.55)))
+                .background(RoundedRectangle(cornerRadius: 12, style: .continuous).fill(Palette.paper.opacity(0.55)))
             VStack(alignment: .leading, spacing: 2) {
                 Text(title).outfit(17, weight: 400, relativeTo: .body).foregroundStyle(Palette.oak)
                 if let subtitle {
@@ -303,7 +304,7 @@ struct OakToggleStyle: ToggleStyle {
                     .frame(width: 50, height: 30)
                     .overlay(alignment: configuration.isOn ? .trailing : .leading) {
                         Circle()
-                            .fill(configuration.isOn ? Palette.saffron : .white)
+                            .fill(configuration.isOn ? Palette.saffron : Palette.toggleKnobOff)
                             .padding(3)
                             .shadow(color: .black.opacity(0.12), radius: 2, y: 1)
                     }

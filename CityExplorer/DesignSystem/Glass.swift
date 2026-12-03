@@ -24,19 +24,19 @@ private struct GlassBackground<S: InsettableShape>: ViewModifier {
                     shape.fill(tint)
                 }
                 .compositingGroup()
-                .shadow(color: Palette.oak.opacity(style == .darkOak ? 0.18 : 0.08), radius: 18, y: 8)
+                .shadow(color: Palette.oakFixed.opacity(style == .darkOak ? 0.18 : 0.08), radius: 18, y: 8)
             }
             .overlay {
                 shape.strokeBorder(borderColor, lineWidth: 1)
             }
-            .environment(\.colorScheme, style == .darkOak ? .dark : .light)
+            .modifier(DarkContent(isOn: style == .darkOak))
     }
 
     private var tint: Color {
         switch style {
-        case .light: .white.opacity(0.34)
-        case .strong: .white.opacity(0.5)
-        case .darkOak: Palette.oak.opacity(0.62)
+        case .light: Palette.paper.opacity(0.34)
+        case .strong: Palette.paper.opacity(0.5)
+        case .darkOak: Palette.oakFixed.opacity(0.62)
         case .saffron: Palette.saffron.opacity(0.34)
         }
     }
@@ -44,8 +44,8 @@ private struct GlassBackground<S: InsettableShape>: ViewModifier {
     private var borderColor: Color {
         switch style {
         case .darkOak: .white.opacity(0.12)
-        case .saffron: .white.opacity(0.45)
-        default: .white.opacity(0.7)
+        case .saffron: Color(light: UIColor(white: 1, alpha: 0.45), dark: UIColor(white: 1, alpha: 0.12))
+        default: Palette.glassBorder
         }
     }
 }
@@ -59,6 +59,14 @@ extension View {
     /// Frosted glass behind the view, as a full pill or circle.
     func glassCapsule(_ style: GlassStyle = .strong) -> some View {
         modifier(GlassBackground(style: style, shape: Capsule(style: .continuous)))
+    }
+}
+
+/// The dark emphasis surface keeps white text in both modes.
+private struct DarkContent: ViewModifier {
+    let isOn: Bool
+    func body(content: Content) -> some View {
+        if isOn { content.environment(\.colorScheme, .dark) } else { content }
     }
 }
 

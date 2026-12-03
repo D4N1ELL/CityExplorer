@@ -61,7 +61,6 @@ final class MapViewModel {
     // MARK: Lifecycle
 
     func onAppear() async {
-        fogLayer.setStyle(settings.theme.makeFogStyle())
         subscribe()
         if !tilesLoaded, let tiles = try? await repository.allTiles() {
             tilesLoaded = true
@@ -272,8 +271,8 @@ final class MapViewModel {
         return AreaSelection(coordinate: grid.centroidCoordinate(of: tile.id))
     }
 
-    /// Re-applies the theme after it changes in Settings.
-    func applyTheme() {
-        fogLayer.setStyle(settings.theme.makeFogStyle())
+    /// Applies the theme in use (it changes in Settings and with Dark Mode).
+    func applyTheme(_ theme: any MapThemeFactory) {
+        fogLayer.setStyle(theme.makeFogStyle())
     }
 }

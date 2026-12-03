@@ -96,7 +96,7 @@ struct DataPrivacyView: View {
             Text(verbatim: title).outfit(15, weight: 500).foregroundStyle(Palette.oak)
                 .fixedSize()
                 .padding(.horizontal, 14).frame(height: 40)
-                .background(Capsule().fill(.white.opacity(0.75)))
+                .background(Capsule().fill(Palette.paper.opacity(0.75)))
         }
         .buttonStyle(.plain)
         .disabled(model.tileCount == 0)

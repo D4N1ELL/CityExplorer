@@ -131,7 +131,7 @@ struct CityThumbnail: View {
             context.stroke(path, with: .color(Palette.orange), lineWidth: 1.2)
         }
         .frame(width: 52, height: 52)
-        .background(RoundedRectangle(cornerRadius: 14, style: .continuous).fill(.white.opacity(0.6)))
+        .background(RoundedRectangle(cornerRadius: 14, style: .continuous).fill(Palette.paper.opacity(0.6)))
         .accessibilityHidden(true)
     }
 }

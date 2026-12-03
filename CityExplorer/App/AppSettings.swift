@@ -26,4 +26,10 @@ final class AppSettings {
     }
 
     var theme: any MapThemeFactory { MapThemes.factory(id: themeID) }
+
+    /// The theme the map actually uses: the default Stone theme follows Dark
+    /// Mode by switching to Night; Parchment and Night are kept as chosen.
+    func mapTheme(isDark: Bool) -> any MapThemeFactory {
+        isDark && themeID == StoneThemeFactory().id ? NightThemeFactory() : theme
+    }
 }

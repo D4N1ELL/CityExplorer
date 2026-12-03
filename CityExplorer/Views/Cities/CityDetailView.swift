@@ -48,7 +48,7 @@ struct CityDetailView: View {
                 Spacer()
                 if let today = model.todayFraction {
                     Text("+\(Format.percentNumber(today))% today")
-                        .outfit(13, weight: 500).foregroundStyle(Palette.oak)
+                        .outfit(13, weight: 500).foregroundStyle(Palette.oakFixed)
                         .padding(.horizontal, 12).padding(.vertical, 6)
                         .background(Capsule().fill(Palette.saffron.opacity(0.55)))
                 }

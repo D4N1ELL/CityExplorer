@@ -41,7 +41,7 @@ protocol MapThemeFactory: Sendable {
 struct StoneThemeFactory: MapThemeFactory {
     let id = "stone"
     var name: LocalizedStringKey { "Stone" }
-    var subtitle: LocalizedStringKey { "Default · light" }
+    var subtitle: LocalizedStringKey { "Default · Night in Dark Mode" }
 
     func makeFogStyle() -> FogStyle {
         FogStyle(ground: UIColor(hex: 0xECE8E1), contour: UIColor(hex: 0x3A2A1F), ring: UIColor(hex: 0x3A2A1F))
@@ -82,7 +82,7 @@ struct NightThemeFactory: MapThemeFactory {
 
     func makeFogStyle() -> FogStyle {
         FogStyle(ground: UIColor(hex: 0x1E1813), contour: UIColor(hex: 0xC9A15A), minorAlpha: 0.22, majorAlpha: 0.34,
-                 ring: UIColor(hex: 0xF4C542), revealTint: UIColor(hex: 0x3A2A1F, alpha: 0.25), darkMap: true)
+                 ring: UIColor(hex: 0xF4C542), revealTint: UIColor(hex: 0xF4C542, alpha: 0.10), darkMap: true)
     }
 
     func makeMarkerStyle() -> MarkerStyle {

@@ -7,6 +7,7 @@ struct MapScreen: View {
     @Environment(TabRouter.self) private var router
     @Environment(AppSettings.self) private var settings
     @Environment(\.openURL) private var openURL
+    @Environment(\.colorScheme) private var colorScheme
     @State private var controller = FogMapController()
     @State private var areaSelection: AreaSelection?
     @State private var showsThemes = false
@@ -17,8 +18,8 @@ struct MapScreen: View {
 
     var body: some View {
         ZStack {
-            FogMapView(fogLayer: model.fogLayer, darkMap: settings.theme.makeFogStyle().darkMap, marker: model.marker,
-                       markerStyle: settings.theme.makeMarkerStyle(), position: model.position, route: model.route,
+            FogMapView(fogLayer: model.fogLayer, darkMap: theme.makeFogStyle().darkMap, marker: model.marker,
+                       markerStyle: theme.makeMarkerStyle(), position: model.position, route: model.route,
                        labels: model.districtLabels, controller: controller,
                        onTap: { coordinate in areaSelection = model.selection(at: coordinate) },
                        onLabelTap: { name in Task { areaSelection = await model.selection(forDistrict: name) } },
@@ -60,7 +61,10 @@ struct MapScreen: View {
             .padding(.horizontal, 16)
             .animation(.smooth, value: model.banner)
         }
+        .onChange(of: settings.themeID) { model.applyTheme(theme) }
+        .onChange(of: colorScheme) { model.applyTheme(theme) }
         .task {
+            model.applyTheme(theme)
             await model.onAppear()
             controller.positionInitially(on: await model.initialCentre())
             #if DEBUG
@@ -94,6 +98,8 @@ struct MapScreen: View {
             .presentationDetents([.medium, .large])
         }
     }
+
+    private var theme: any MapThemeFactory { settings.mapTheme(isDark: colorScheme == .dark) }
 
     // MARK: Parts
 
@@ -245,9 +251,9 @@ struct BannerView: View {
             if let action = actionTitle {
                 Button(action: onAction) {
                     Text(action).outfit(14, weight: 500)
-                        .foregroundStyle(Palette.oak)
+                        .foregroundStyle(style == .darkOak ? Palette.oakFixed : Palette.oak)
                         .padding(.horizontal, 14).padding(.vertical, 9)
-                        .background(Capsule().fill(style == .darkOak ? Palette.saffron : .white.opacity(0.7)))
+                        .background(Capsule().fill(style == .darkOak ? Palette.saffron : Palette.paper.opacity(0.7)))
                 }
                 .buttonStyle(.plain)
             }
