@@ -60,6 +60,8 @@ struct FogMapView: UIViewRepresentable {
     let markerStyle: MarkerStyle
     let position: Coordinate?
     let route: [Coordinate]
+    var savedRoutes: [[Coordinate]] = []
+    var savedRoutesVersion = 0
     let labels: [MapDistrictLabel]
     let controller: FogMapController
     var onTap: (Coordinate) -> Void = { _ in }
@@ -100,6 +102,7 @@ struct FogMapView: UIViewRepresentable {
         coordinator.parent = self
         controller.mapView = map
         map.overrideUserInterfaceStyle = darkMap ? .dark : .light
+        coordinator.updateSavedRoutes(savedRoutes, version: savedRoutesVersion, on: map)
         coordinator.updateRoute(route, on: map)
         coordinator.updateMarker(position: position, appearance: marker, style: markerStyle, on: map)
         coordinator.updateLabels(labels, on: map)
@@ -112,11 +115,28 @@ struct FogMapView: UIViewRepresentable {
         var parent: FogMapView?
         private var routeOverlay: MKPolyline?
         private var routeCount = -1
+        private var savedOverlay: MKMultiPolyline?
+        private var savedVersion = -1
         private let positionAnnotation = PositionAnnotation()
         private var labelAnnotations: [String: DistrictLabelAnnotation] = [:]
 
         init(fogLayer: FogLayer) {
             self.fogLayer = fogLayer
+        }
+
+        /// All stored walks as one overlay, so thousands of walks stay one draw.
+        func updateSavedRoutes(_ routes: [[Coordinate]], version: Int, on map: MKMapView) {
+            guard version != savedVersion else { return }
+            savedVersion = version
+            if let savedOverlay { map.removeOverlay(savedOverlay) }
+            let lines = routes.map { MKPolyline(coordinates: $0.map(CLLocationAdapter.clCoordinate(from:)), count: $0.count) }
+            guard !lines.isEmpty else {
+                savedOverlay = nil
+                return
+            }
+            let multi = MKMultiPolyline(lines)
+            savedOverlay = multi
+            map.addOverlay(multi, level: .aboveLabels)
         }
 
         func updateRoute(_ route: [Coordinate], on map: MKMapView) {
@@ -190,13 +210,23 @@ struct FogMapView: UIViewRepresentable {
             }
             if let line = overlay as? MKPolyline {
                 let renderer = MKPolylineRenderer(polyline: line)
-                renderer.strokeColor = UIColor(hex: 0xF28A2E)
-                renderer.lineWidth = 3
-                renderer.lineCap = .round
-                renderer.lineDashPattern = [0.1, 7]
+                Self.styleRoute(renderer)
+                return renderer
+            }
+            if let lines = overlay as? MKMultiPolyline {
+                let renderer = MKMultiPolylineRenderer(multiPolyline: lines)
+                Self.styleRoute(renderer)
                 return renderer
             }
             return MKOverlayRenderer(overlay: overlay)
+        }
+
+        /// The spec's route: a dotted orange line.
+        private static func styleRoute(_ renderer: MKOverlayPathRenderer) {
+            renderer.strokeColor = UIColor(hex: 0xF28A2E)
+            renderer.lineWidth = 3
+            renderer.lineCap = .round
+            renderer.lineDashPattern = [0.1, 7]
         }
 
         func mapView(_ mapView: MKMapView, viewFor annotation: any MKAnnotation) -> MKAnnotationView? {

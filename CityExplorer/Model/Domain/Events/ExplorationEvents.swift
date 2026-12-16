@@ -34,6 +34,7 @@ final class ExplorationEvents: @unchecked Sendable {
     private let stateSubject = CurrentValueSubject<TrackerStateKind, Never>(.idle)
     private let authorizationSubject = CurrentValueSubject<LocationAuthorization, Never>(.notDetermined)
     private let positionSubject = CurrentValueSubject<LocationSample?, Never>(nil)
+    private let historySubject = PassthroughSubject<Void, Never>()
 
     init() {}
 
@@ -49,6 +50,9 @@ final class ExplorationEvents: @unchecked Sendable {
     /// Every raw location fix while tracking, for the position marker and route.
     var positionChanged: AnyPublisher<LocationSample?, Never> { onMain(positionSubject) }
 
+    /// Stored history changed in bulk (import, delete all); reload everything.
+    var historyChanged: AnyPublisher<Void, Never> { onMain(historySubject) }
+
     var currentState: TrackerStateKind { stateSubject.value }
     var currentPosition: LocationSample? { positionSubject.value }
     var currentAuthorization: LocationAuthorization { authorizationSubject.value }
@@ -60,6 +64,7 @@ final class ExplorationEvents: @unchecked Sendable {
     func publish(_ state: TrackerStateKind) { stateSubject.send(state) }
     func publish(_ authorization: LocationAuthorization) { authorizationSubject.send(authorization) }
     func publish(position: LocationSample) { positionSubject.send(position) }
+    func publishHistoryChanged() { historySubject.send(()) }
 
     private func onMain<P: Publisher>(_ subject: P) -> AnyPublisher<P.Output, Never> where P.Failure == Never {
         subject.receive(on: DispatchQueue.main).eraseToAnyPublisher()

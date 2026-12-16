@@ -18,6 +18,7 @@ final class AppPreferences: TrackingPreferencesStore, @unchecked Sendable {
         static let notifyNewRegions = "notifyNewRegions"
         static let notifyAchievements = "notifyAchievements"
         static let weeklySummary = "weeklySummary"
+        static let downloadCityOutlines = "downloadCityOutlines"
     }
 
     private let defaults: UserDefaults
@@ -32,6 +33,7 @@ final class AppPreferences: TrackingPreferencesStore, @unchecked Sendable {
             Key.notifyNewRegions: true,
             Key.notifyAchievements: true,
             Key.weeklySummary: false,
+            Key.downloadCityOutlines: true,
         ])
     }
 
@@ -63,6 +65,12 @@ final class AppPreferences: TrackingPreferencesStore, @unchecked Sendable {
     var weeklySummary: Bool {
         get { defaults.bool(forKey: Key.weeklySummary) }
         set { defaults.set(newValue, forKey: Key.weeklySummary) }
+    }
+
+    /// Fetch outlines of newly visited cities from OpenStreetMap (city name only).
+    var downloadCityOutlines: Bool {
+        get { defaults.bool(forKey: Key.downloadCityOutlines) }
+        set { defaults.set(newValue, forKey: Key.downloadCityOutlines) }
     }
 
     // MARK: TrackingPreferencesStore

@@ -176,3 +176,26 @@ func eventually(timeout: Duration = .seconds(2), _ condition: @Sendable () async
     }
     return await condition()
 }
+
+actor InMemoryRouteRepository: RouteRepository {
+    private(set) var points: [RoutePoint] = []
+
+    func append(_ new: [RoutePoint]) async throws { points.append(contentsOf: new) }
+
+    func segments() async throws -> [RouteSegment] {
+        Dictionary(grouping: points.sorted { $0.timestamp < $1.timestamp }, by: \.segment)
+            .map { RouteSegment(id: $0.key, points: $0.value) }
+            .sorted { $0.points[0].timestamp < $1.points[0].timestamp }
+    }
+
+    func pointCount() async throws -> Int { points.count }
+    func deleteAll() async throws { points.removeAll() }
+}
+
+actor RecordingOutlineLoader: CityOutlineLoading {
+    private(set) var requests: [String] = []
+    func ensureOutline(forCity name: String, countryCode: String?) async -> Bool {
+        requests.append("\(name)|\(countryCode ?? "-")")
+        return true
+    }
+}

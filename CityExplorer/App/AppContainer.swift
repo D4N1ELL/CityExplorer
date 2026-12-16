@@ -28,6 +28,7 @@ final class AppContainer: RegionRepository {
     private(set) var achievementMonitor: AchievementMonitor!
 
     var tileRepository: any TileRepository { store.tileRepository }
+    var routeRepository: any RouteRepository { store.routeRepository }
 
     init(store: ExplorationStore, preferences: AppPreferences = AppPreferences(), tracker: LocationTracker = .shared,
          geocoderCacheURL: URL? = CachingGeocoderProxy.defaultCacheURL) {
@@ -37,16 +38,18 @@ final class AppContainer: RegionRepository {
         self.locationTracker = tracker
         unlockStore = AchievementUnlockStore()
         providerFactory = SwitchableProviderFactory(device: DeviceLocationProviderFactory(tracker: tracker))
-        boundaryProxy = LazyBoundaryProxy()
+        boundaryProxy = LazyBoundaryProxy(client: OpenStreetMapOutlineClient(),
+                                          isDownloadEnabled: { [preferences] in preferences.downloadCityOutlines })
         geocoder = CachingGeocoderProxy(upstream: MapKitGeocoder(), cacheURL: geocoderCacheURL)
         hierarchyBuilder = RegionHierarchyBuilder(grid: grid)
-        discoveryEngine = DiscoveryEngine(pipeline: .standard(grid: grid), repository: store.tileRepository, events: events)
+        discoveryEngine = DiscoveryEngine(pipeline: .standard(grid: grid), repository: store.tileRepository, events: events,
+                                          routes: store.routeRepository)
         regionResolver = RegionResolver(repository: store.tileRepository, boundaryProvider: boundaryProxy,
-                                        geocoder: geocoder, events: events, grid: grid)
+                                        geocoder: geocoder, outlineLoader: boundaryProxy, events: events, grid: grid)
         trackingSession = TrackingSession(providerFactory: providerFactory, authorizer: tracker, engine: discoveryEngine,
                                           resolver: regionResolver, preferences: preferences, events: events,
                                           startsInBackground: true)
-        historyImporter = HistoryImporter(repository: store.tileRepository, grid: grid, events: events)
+        historyImporter = HistoryImporter(repository: store.tileRepository, grid: grid, events: events, routes: store.routeRepository)
         fogLayer = FogLayer(grid: grid, style: MapThemes.factory(id: preferences.mapThemeID).makeFogStyle())
         achievementMonitor = AchievementMonitor(events: events, factory: achievementFactory, store: unlockStore,
                                                 notifications: notifications, settings: settings,
@@ -74,7 +77,9 @@ final class AppContainer: RegionRepository {
         try await store.deleteAllData()
         await regionResolver.reset()
         await geocoder.clear()
+        await boundaryProxy.clearDownloaded()
         unlockStore.reset()
+        events.publishHistoryChanged()
     }
 
     func reloadFog() async {
@@ -91,7 +96,7 @@ final class AppContainer: RegionRepository {
     }
 
     func makeMapViewModel() -> MapViewModel {
-        MapViewModel(events: events, session: trackingSession, repository: tileRepository, regions: self,
+        MapViewModel(events: events, session: trackingSession, repository: tileRepository, routes: routeRepository, regions: self,
                      fogLayer: fogLayer, settings: settings, grid: grid)
     }
 
@@ -122,7 +127,7 @@ final class AppContainer: RegionRepository {
     func makeMapThemesViewModel() -> MapThemesViewModel { MapThemesViewModel(settings: settings) }
 
     func makeDataPrivacyViewModel() -> DataPrivacyViewModel {
-        DataPrivacyViewModel(repository: tileRepository, store: store, regions: self, importer: historyImporter,
+        DataPrivacyViewModel(repository: tileRepository, routes: routeRepository, store: store, regions: self, importer: historyImporter,
                              providerFactory: providerFactory, session: trackingSession, grid: grid,
                              deleteAll: { [unowned self] in try await deleteAllData() },
                              reloadFog: { [unowned self] in await reloadFog() })

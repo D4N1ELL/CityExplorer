@@ -20,6 +20,7 @@ struct MapScreen: View {
         ZStack {
             FogMapView(fogLayer: model.fogLayer, darkMap: theme.makeFogStyle().darkMap, marker: model.marker,
                        markerStyle: theme.makeMarkerStyle(), position: model.position, route: model.route,
+                       savedRoutes: model.savedRoutes, savedRoutesVersion: model.savedRoutesVersion,
                        labels: model.districtLabels, controller: controller,
                        onTap: { coordinate in areaSelection = model.selection(at: coordinate) },
                        onLabelTap: { name in Task { areaSelection = await model.selection(forDistrict: name) } },

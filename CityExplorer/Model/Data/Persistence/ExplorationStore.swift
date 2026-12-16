@@ -13,6 +13,7 @@ final class ExplorationStore: Sendable {
     let container: ModelContainer
     /// Shared repository; one actor serialises every write.
     let tileRepository: SwiftDataTileRepository
+    let routeRepository: SwiftDataRouteRepository
     let storeURL: URL?
 
     private init() {
@@ -21,7 +22,7 @@ final class ExplorationStore: Sendable {
         do {
             try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true,
                                                     attributes: [.protectionKey: FileProtectionType.completeUntilFirstUserAuthentication])
-            container = try ModelContainer(for: TileRecord.self, configurations: ModelConfiguration(url: url))
+            container = try ModelContainer(for: TileRecord.self, RoutePointRecord.self, configurations: ModelConfiguration(url: url))
         } catch {
             // Never delete and recreate the store: that would lose discovered
             // tiles (NFR-07). Failing loudly keeps the data for a fix.
@@ -29,6 +30,7 @@ final class ExplorationStore: Sendable {
         }
         storeURL = url
         tileRepository = SwiftDataTileRepository(modelContainer: container)
+        routeRepository = SwiftDataRouteRepository(modelContainer: container)
         Self.applyProtection(in: directory)
     }
 
@@ -36,12 +38,13 @@ final class ExplorationStore: Sendable {
     init(inMemory: Bool) {
         precondition(inMemory, "Use ExplorationStore.shared for the on-disk store")
         do {
-            container = try ModelContainer(for: TileRecord.self, configurations: ModelConfiguration(isStoredInMemoryOnly: true))
+            container = try ModelContainer(for: TileRecord.self, RoutePointRecord.self, configurations: ModelConfiguration(isStoredInMemoryOnly: true))
         } catch {
             fatalError("Could not create an in-memory store: \(error)")
         }
         storeURL = nil
         tileRepository = SwiftDataTileRepository(modelContainer: container)
+        routeRepository = SwiftDataRouteRepository(modelContainer: container)
     }
 
     /// Size of the store files on disk, for Data and privacy (FR-32 screen).
@@ -54,9 +57,10 @@ final class ExplorationStore: Sendable {
         }
     }
 
-    /// Removes every discovered tile (FR-32).
+    /// Removes every discovered tile and walked route (FR-32).
     func deleteAllData() async throws {
         try await tileRepository.deleteAll()
+        try await routeRepository.deleteAll()
     }
 
     /// SQLite also writes -wal and -shm files; give them the same protection.

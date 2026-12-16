@@ -13,26 +13,33 @@ actor HistoryImporter {
     private let repository: any TileRepository
     private let grid: TriangleGrid
     private let events: ExplorationEvents
+    private let routes: (any RouteRepository)?
 
-    init(repository: any TileRepository, grid: TriangleGrid, events: ExplorationEvents) {
+    init(repository: any TileRepository, grid: TriangleGrid, events: ExplorationEvents, routes: (any RouteRepository)? = nil) {
         self.repository = repository
         self.grid = grid
         self.events = events
+        self.routes = routes
     }
 
     func importSamples(_ samples: [LocationSample]) async throws -> Result {
         let pipeline = LocationPipeline.standard(grid: grid)
+        var segmenter = RouteSegmenter()
+        var routePoints: [RoutePoint] = []
         var result = Result(points: samples.count, acceptedPoints: 0, newTiles: 0)
         var allNew = Set<TileID>()
         for sample in samples.sorted(by: { $0.timestamp < $1.timestamp }) {
             guard case .accepted(let tiles) = pipeline.process(sample) else { continue }
             result.acceptedPoints += 1
+            if let point = segmenter.point(for: sample) { routePoints.append(point) }
             allNew.formUnion(try await repository.recordVisit(to: tiles, at: sample.timestamp))
         }
+        if let routes, !routePoints.isEmpty { try await routes.append(routePoints) }
         result.newTiles = allNew.count
         if !allNew.isEmpty {
             events.publish(TileDiscovery(tiles: allNew, date: .now))
         }
+        events.publishHistoryChanged()
         return result
     }
 }
@@ -109,6 +116,7 @@ struct ExportDocumentBuilder {
     private var name = "unfog export"
     private var createdAt = Date.now
     private var hierarchy: RegionHierarchy?
+    private var routes: [RouteSegment] = []
 
     init(format: ExportDocument.Format, grid: TriangleGrid) {
         self.format = format
@@ -133,6 +141,12 @@ struct ExportDocumentBuilder {
         return copy
     }
 
+    func including(routes: [RouteSegment]) -> Self {
+        var copy = self
+        copy.routes = routes
+        return copy
+    }
+
     func build() throws -> ExportDocument {
         let hierarchy = hierarchy ?? RegionHierarchy(countries: [], unresolvedTiles: [])
         let stamp = createdAt.formatted(.iso8601.year().month().day())
@@ -146,7 +160,19 @@ struct ExportDocumentBuilder {
 
     private func geoJSON(_ hierarchy: RegionHierarchy) throws -> Data {
         let visitor = GeoJSONExportVisitor(grid: grid)
-        let features = hierarchy.countries.flatMap { $0.accept(visitor) } + hierarchy.unresolvedTiles.flatMap { $0.accept(visitor) }
+        let tileFeatures = hierarchy.countries.flatMap { $0.accept(visitor) } + hierarchy.unresolvedTiles.flatMap { $0.accept(visitor) }
+        let routeFeatures: [[String: Any]] = routes.filter { $0.points.count > 1 }.map { segment in
+            [
+                "type": "Feature",
+                "properties": [
+                    "kind": "route",
+                    "start": ISO8601DateFormatter.export.string(from: segment.points.first!.timestamp),
+                    "end": ISO8601DateFormatter.export.string(from: segment.points.last!.timestamp),
+                ],
+                "geometry": ["type": "LineString", "coordinates": segment.points.map { [round6($0.coordinate.longitude), round6($0.coordinate.latitude)] }],
+            ]
+        }
+        let features = tileFeatures + routeFeatures
         let collection: [String: Any] = [
             "type": "FeatureCollection",
             "name": name,
@@ -156,7 +182,11 @@ struct ExportDocumentBuilder {
         return try JSONSerialization.data(withJSONObject: collection, options: [.sortedKeys])
     }
 
-    /// GPX has no polygons, so each tile is a waypoint at its centre, oldest first.
+    private func round6(_ value: Double) -> Double { (value * 1_000_000).rounded() / 1_000_000 }
+
+    /// Walked routes as GPX tracks, one segment per walk. GPX has no polygons,
+    /// so history recorded before routes were stored is added as waypoints at
+    /// tile centres (GPX 1.1 puts waypoints before tracks).
     private func gpx(_ hierarchy: RegionHierarchy) -> Data {
         let tiles = (hierarchy.countries.flatMap { country in
             country.cities.flatMap(\.allTiles) + country.otherTiles
@@ -167,10 +197,23 @@ struct ExportDocumentBuilder {
         <metadata><name>\(escape(name))</name><time>\(ISO8601DateFormatter.export.string(from: createdAt))</time></metadata>
 
         """
-        for tile in tiles {
+        let firstRouteDate = routes.first?.points.first?.timestamp ?? .distantFuture
+        for tile in tiles where tile.firstDiscoveredAt < firstRouteDate {
             let c = grid.centroidCoordinate(of: tile.id)
             xml += String(format: "<wpt lat=\"%.6f\" lon=\"%.6f\">", c.latitude, c.longitude)
             xml += "<time>\(ISO8601DateFormatter.export.string(from: tile.firstDiscoveredAt))</time></wpt>\n"
+        }
+        if !routes.isEmpty {
+            xml += "<trk><name>\(escape(name))</name>\n"
+            for segment in routes {
+                xml += "<trkseg>\n"
+                for point in segment.points {
+                    xml += String(format: "<trkpt lat=\"%.6f\" lon=\"%.6f\">", point.coordinate.latitude, point.coordinate.longitude)
+                    xml += "<time>\(ISO8601DateFormatter.export.string(from: point.timestamp))</time></trkpt>\n"
+                }
+                xml += "</trkseg>\n"
+            }
+            xml += "</trk>\n"
         }
         xml += "</gpx>\n"
         return Data(xml.utf8)

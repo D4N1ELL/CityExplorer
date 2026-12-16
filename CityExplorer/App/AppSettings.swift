@@ -14,6 +14,7 @@ final class AppSettings {
     var notifyAchievements: Bool { didSet { preferences.notifyAchievements = notifyAchievements } }
     var weeklySummary: Bool { didSet { preferences.weeklySummary = weeklySummary } }
     var onboardingCompleted: Bool { didSet { preferences.onboardingCompleted = onboardingCompleted } }
+    var downloadCityOutlines: Bool { didSet { preferences.downloadCityOutlines = downloadCityOutlines } }
 
     init(preferences: AppPreferences) {
         self.preferences = preferences
@@ -23,6 +24,7 @@ final class AppSettings {
         notifyAchievements = preferences.notifyAchievements
         weeklySummary = preferences.weeklySummary
         onboardingCompleted = preferences.onboardingCompleted
+        downloadCityOutlines = preferences.downloadCityOutlines
     }
 
     var theme: any MapThemeFactory { MapThemes.factory(id: themeID) }

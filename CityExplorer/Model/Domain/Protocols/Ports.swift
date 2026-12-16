@@ -19,6 +19,23 @@ protocol TileRepository: Sendable {
     func deleteAll() async throws
 }
 
+/// Persists walked routes (implemented by `SwiftDataRouteRepository`).
+protocol RouteRepository: Sendable {
+    func append(_ points: [RoutePoint]) async throws
+    /// Every walk, oldest first.
+    func segments() async throws -> [RouteSegment]
+    func pointCount() async throws -> Int
+    func deleteAll() async throws
+}
+
+/// Downloads a city outline when none is bundled (implemented by
+/// `LazyBoundaryProxy` with an OpenStreetMap client, FR-25).
+protocol CityOutlineLoading: Sendable {
+    /// Makes sure an outline for the city is available if one can be found.
+    /// Returns `true` if a new outline was added.
+    func ensureOutline(forCity name: String, countryCode: String?) async -> Bool
+}
+
 /// A stream of location fixes (GPS or GPX replay), made by `LocationProviderFactory`.
 protocol LocationProvider: Sendable {
     /// Starts delivering fixes. Each call returns a fresh stream and finishes

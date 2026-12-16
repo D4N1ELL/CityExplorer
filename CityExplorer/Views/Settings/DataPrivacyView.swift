@@ -4,6 +4,7 @@ import UniformTypeIdentifiers
 /// View 12 (FR-12, FR-31, FR-32, NFR-10).
 struct DataPrivacyView: View {
     @State var model: DataPrivacyViewModel
+    @Environment(AppSettings.self) private var settings
     @State private var importing = false
     @State private var replaying = false
     @State private var confirmingDelete = false
@@ -35,6 +36,8 @@ struct DataPrivacyView: View {
             }
             .padding(.horizontal, 18).padding(.vertical, 4)
             .glass(.light, cornerRadius: 28)
+
+            outlinesCard
 
             #if DEBUG
             replayCard
@@ -70,12 +73,14 @@ struct DataPrivacyView: View {
                 bullet("Encrypted with iOS data protection")
                 bullet("No account, never sent to a server")
                 bullet("Works offline; place names fetched when online")
+                bullet("City outlines from OpenStreetMap use the city name only")
             }
             Rectangle().fill(.white.opacity(0.15)).frame(height: 1)
             HStack {
                 Text("Stored").outfit(14).opacity(0.8)
                 Spacer()
-                Text("\(Format.count(model.tileCount)) tiles · \(Format.bytes(model.storeSize))").outfit(14, weight: 500)
+                Text("\(Format.count(model.tileCount)) tiles · \(Format.inflected("^[\(model.walkCount) walk](inflect: true)")) · \(Format.bytes(model.storeSize))")
+                    .outfit(14, weight: 500)
             }
         }
         .foregroundStyle(.white)
@@ -100,6 +105,25 @@ struct DataPrivacyView: View {
         }
         .buttonStyle(.plain)
         .disabled(model.tileCount == 0)
+    }
+
+    /// FR-25: outlines of newly visited cities, so their percentage is known.
+    private var outlinesCard: some View {
+        @Bindable var settings = settings
+        return VStack(alignment: .leading, spacing: 6) {
+            Toggle(isOn: $settings.downloadCityOutlines) {
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("Download city outlines").outfit(17).foregroundStyle(Palette.oak)
+                    Text("Sends only a city's name to OpenStreetMap, once, so its explored percentage can be shown.")
+                        .outfit(13).foregroundStyle(Palette.oakMuted).fixedSize(horizontal: false, vertical: true)
+                }
+            }
+            .toggleStyle(OakToggleStyle())
+            Text("Map outlines © OpenStreetMap contributors (ODbL)")
+                .outfit(12).foregroundStyle(Palette.oakMuted)
+        }
+        .padding(18)
+        .glass(.light, cornerRadius: 28)
     }
 
     private var replayCard: some View {

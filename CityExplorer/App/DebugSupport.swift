@@ -81,6 +81,19 @@ enum DebugSupport {
                 samples.append(LocationSample(coordinate: position, horizontalAccuracy: 6, speed: 1.3, timestamp: time))
             }
         }
+        // One walk each in Bălți and Iași, so other cities appear in Cities.
+        for (centre, daysAgo) in [(Coordinate(latitude: 47.7617, longitude: 27.9289), 12), (Coordinate(latitude: 47.1585, longitude: 27.6014), 20)] {
+            guard let day = calendar.date(byAdding: .day, value: -daysAgo, to: calendar.startOfDay(for: now)),
+                  var time = calendar.date(bySettingHour: 11, minute: 0, second: 0, of: day) else { continue }
+            var position = centre
+            var bearing = rng.nextDouble() * 360
+            for _ in 0..<220 {
+                bearing += (rng.nextDouble() - 0.5) * 50
+                position = position.offset(meters: 14, bearing: bearing)
+                time = time.addingTimeInterval(11)
+                samples.append(LocationSample(coordinate: position, horizontalAccuracy: 6, speed: 1.3, timestamp: time))
+            }
+        }
         return samples
     }
 }

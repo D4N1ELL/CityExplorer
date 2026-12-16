@@ -42,6 +42,24 @@ struct GeoPolygon: Hashable, Sendable {
         Self.ringContains(exterior, c) && !holes.contains { Self.ringContains($0, c) }
     }
 
+    /// Area in km² on a spherical Earth, minus holes.
+    var areaKm2: Double {
+        (Self.ringArea(exterior) - holes.reduce(0) { $0 + Self.ringArea($1) }) / 1_000_000
+    }
+
+    /// Spherical excess formula for a ring, in m².
+    static func ringArea(_ ring: [Coordinate]) -> Double {
+        guard ring.count >= 3 else { return 0 }
+        let r = GeoConstants.earthMeanRadius
+        var total = 0.0
+        for i in ring.indices {
+            let a = ring[i], b = ring[(i + 1) % ring.count]
+            total += (b.longitude - a.longitude) * .pi / 180
+                * (2 + sin(a.latitude * .pi / 180) + sin(b.latitude * .pi / 180))
+        }
+        return abs(total * r * r / 2)
+    }
+
     /// Even-odd ray casting in lon/lat space; exact enough at city scale.
     static func ringContains(_ ring: [Coordinate], _ c: Coordinate) -> Bool {
         guard ring.count >= 3 else { return false }
@@ -68,6 +86,8 @@ struct GeoMultiPolygon: Hashable, Sendable {
         self.polygons = polygons
         self.boundingBox = .enclosing(polygons.lazy.flatMap(\.exterior))
     }
+
+    var areaKm2: Double { polygons.reduce(0) { $0 + $1.areaKm2 } }
 
     func contains(_ c: Coordinate) -> Bool {
         guard let boundingBox, boundingBox.contains(c) else { return false }

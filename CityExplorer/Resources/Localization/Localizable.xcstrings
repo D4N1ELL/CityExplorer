@@ -37,18 +37,18 @@
         }
       }
     },
-    "%@ tiles · %@": {
+    "%@ tiles · %@ · %@": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "new",
-            "value": "%1$@ tiles · %2$@"
+            "value": "%1$@ tiles · %2$@ · %3$@"
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "%1$@ zone · %2$@"
+            "value": "%1$@ zone · %2$@ · %3$@"
           }
         }
       }
@@ -861,6 +861,16 @@
         }
       }
     },
+    "City outlines from OpenStreetMap use the city name only": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Contururile orașelor din OpenStreetMap folosesc doar numele orașului"
+          }
+        }
+      }
+    },
     "City revealed": {
       "localizations": {
         "ro": {
@@ -1133,6 +1143,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Sectoarele se umplu pe măsură ce explorezi. Urmărește cum crește procentul orașului, ține o serie zilnică și deblochează realizări."
+          }
+        }
+      }
+    },
+    "Download city outlines": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Descarcă contururile orașelor"
           }
         }
       }
@@ -1439,6 +1459,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Hartă"
+          }
+        }
+      }
+    },
+    "Map outlines © OpenStreetMap contributors (ODbL)": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Contururi © contribuitorii OpenStreetMap (ODbL)"
           }
         }
       }
@@ -2059,6 +2089,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Vezi cât din oraș ai descoperit săptămâna aceasta."
+          }
+        }
+      }
+    },
+    "Sends only a city's name to OpenStreetMap, once, so its explored percentage can be shown.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trimite o singură dată doar numele orașului către OpenStreetMap, ca să poată fi afișat procentul explorat."
           }
         }
       }
@@ -2759,6 +2799,34 @@
                 "stringUnit": {
                   "state": "translated",
                   "value": "%lld de țări"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "^[%lld walk](inflect: true)": {
+      "localizations": {
+        "ro": {
+          "variations": {
+            "plural": {
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld plimbări"
+                }
+              },
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld plimbare"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld de plimbări"
                 }
               }
             }

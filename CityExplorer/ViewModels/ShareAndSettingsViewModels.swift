@@ -227,6 +227,7 @@ final class MapThemesViewModel {
 @Observable
 final class DataPrivacyViewModel {
     @ObservationIgnored private let repository: any TileRepository
+    @ObservationIgnored private let routes: any RouteRepository
     @ObservationIgnored private let store: ExplorationStore
     @ObservationIgnored private let regions: any RegionRepository
     @ObservationIgnored private let importer: HistoryImporter
@@ -237,15 +238,17 @@ final class DataPrivacyViewModel {
     @ObservationIgnored private let reloadFog: @MainActor () async -> Void
 
     private(set) var tileCount = 0
+    private(set) var walkCount = 0
     private(set) var storeSize: Int64 = 0
     private(set) var isReplaying = false
     var message: String?
     var exportedFile: URL?
 
-    init(repository: any TileRepository, store: ExplorationStore, regions: any RegionRepository, importer: HistoryImporter,
+    init(repository: any TileRepository, routes: any RouteRepository, store: ExplorationStore, regions: any RegionRepository, importer: HistoryImporter,
          providerFactory: SwitchableProviderFactory, session: TrackingSession, grid: TriangleGrid,
          deleteAll: @escaping @MainActor () async throws -> Void, reloadFog: @escaping @MainActor () async -> Void) {
         self.repository = repository
+        self.routes = routes
         self.store = store
         self.regions = regions
         self.importer = importer
@@ -258,6 +261,7 @@ final class DataPrivacyViewModel {
 
     func load() async {
         tileCount = (try? await repository.tileCount()) ?? 0
+        walkCount = (try? await routes.segments().count) ?? 0
         storeSize = store.storeSizeInBytes()
         isReplaying = providerFactory.isReplaying
     }
@@ -265,7 +269,9 @@ final class DataPrivacyViewModel {
     func export(_ format: ExportDocument.Format) async {
         do {
             let hierarchy = try await regions.regionHierarchy()
-            let document = try ExportDocumentBuilder(format: format, grid: grid).named("unfog").including(hierarchy).build()
+            let walks = try await routes.segments()
+            let document = try ExportDocumentBuilder(format: format, grid: grid).named("unfog")
+                .including(hierarchy).including(routes: walks).build()
             let url = URL.temporaryDirectory.appending(path: document.filename)
             try document.data.write(to: url, options: .atomic)
             exportedFile = url

@@ -17,6 +17,7 @@ actor RegionResolver {
     private let repository: any TileRepository
     private let boundaryProvider: any BoundaryProviding
     private let geocoder: any ReverseGeocoding
+    private let outlineLoader: (any CityOutlineLoading)?
     private let events: ExplorationEvents
     private let grid: TriangleGrid
     private let batchSize: Int
@@ -28,10 +29,12 @@ actor RegionResolver {
     private var cachedBoundaries: [Boundary]?
 
     init(repository: any TileRepository, boundaryProvider: any BoundaryProviding, geocoder: any ReverseGeocoding,
+         outlineLoader: (any CityOutlineLoading)? = nil,
          events: ExplorationEvents, grid: TriangleGrid, batchSize: Int = 200, now: @escaping @Sendable () -> Date = { .now }) {
         self.repository = repository
         self.boundaryProvider = boundaryProvider
         self.geocoder = geocoder
+        self.outlineLoader = outlineLoader
         self.events = events
         self.grid = grid
         self.batchSize = batchSize
@@ -56,7 +59,27 @@ actor RegionResolver {
             report.resolved += pass.resolved
             report.interruption = pass.interruption
         } while rerunRequested && report.interruption == nil
+        await loadMissingOutlines()
         return report
+    }
+
+    /// Cities named by the geocoder have no bundled outline, so their explored
+    /// percentage is unknown. Ask for one (FR-25); the loader caches results
+    /// and failures, so this is cheap after the first time.
+    private func loadMissingOutlines() async {
+        guard let outlineLoader, let known = knownRegions else { return }
+        let outlines = Set(((try? await loadBoundaries()) ?? []).filter { $0.kind == .city }.map { Self.fold($0.name) })
+        var cities: [String: String?] = [:]
+        for region in known {
+            guard let city = region.cityName, !outlines.contains(Self.fold(city)) else { continue }
+            cities[city] = region.countryCode
+        }
+        var added = false
+        for (city, code) in cities.sorted(by: { $0.key < $1.key }) {
+            if await outlineLoader.ensureOutline(forCity: city, countryCode: code) { added = true }
+        }
+        // New outlines let later tiles in those cities match by boundary.
+        if added { cachedBoundaries = nil }
     }
 
     /// Forgets cached regions, for example after all data was deleted.

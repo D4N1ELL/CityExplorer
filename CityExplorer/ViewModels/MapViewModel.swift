@@ -23,6 +23,7 @@ final class MapViewModel {
     @ObservationIgnored private let events: ExplorationEvents
     @ObservationIgnored private let session: TrackingSession
     @ObservationIgnored private let repository: any TileRepository
+    @ObservationIgnored private let routes: any RouteRepository
     @ObservationIgnored private let regions: any RegionRepository
     @ObservationIgnored let fogLayer: FogLayer
     @ObservationIgnored private let settings: AppSettings
@@ -36,7 +37,12 @@ final class MapViewModel {
     private(set) var authorization = LocationAuthorization.notDetermined
     private(set) var mode: TrackingMode = .balanced
     private(set) var position: Coordinate?
+    /// The walk being recorded now, updated with every accepted fix.
     private(set) var route: [Coordinate] = []
+    /// Earlier walks from storage, simplified for drawing.
+    private(set) var savedRoutes: [[Coordinate]] = []
+    /// Changes whenever `savedRoutes` is reloaded, so the map redraws them.
+    private(set) var savedRoutesVersion = 0
     private(set) var cityName: String?
     private(set) var cityFraction: Double?
     private(set) var todayTiles = 0
@@ -47,11 +53,12 @@ final class MapViewModel {
     /// Default camera: Chișinău centre, until a position or tile is known.
     static let fallbackCentre = Coordinate(latitude: 47.0245, longitude: 28.8323)
 
-    init(events: ExplorationEvents, session: TrackingSession, repository: any TileRepository, regions: any RegionRepository,
-         fogLayer: FogLayer, settings: AppSettings, grid: TriangleGrid) {
+    init(events: ExplorationEvents, session: TrackingSession, repository: any TileRepository, routes: any RouteRepository,
+         regions: any RegionRepository, fogLayer: FogLayer, settings: AppSettings, grid: TriangleGrid) {
         self.events = events
         self.session = session
         self.repository = repository
+        self.routes = routes
         self.regions = regions
         self.fogLayer = fogLayer
         self.settings = settings
@@ -65,6 +72,7 @@ final class MapViewModel {
         if !tilesLoaded, let tiles = try? await repository.allTiles() {
             tilesLoaded = true
             fogLayer.replaceAll(tiles.map(\.id))
+            await loadSavedRoutes()
         }
         mode = await session.currentMode
         await refreshStats()
@@ -86,9 +94,25 @@ final class MapViewModel {
         events.authorizationChanged.sink { [weak self] value in self?.authorization = value }.store(in: &subscriptions)
         events.positionChanged.compactMap { $0 }.sink { [weak self] sample in self?.positionChanged(sample) }.store(in: &subscriptions)
         events.tileDiscovered.sink { [weak self] discovery in self?.discovered(discovery) }.store(in: &subscriptions)
+        events.historyChanged.sink { [weak self] in Task { await self?.historyChanged() } }.store(in: &subscriptions)
         refreshes.debounce(for: .seconds(1), scheduler: DispatchQueue.main)
             .sink { [weak self] in Task { await self?.refreshStats() } }
             .store(in: &subscriptions)
+    }
+
+    /// Loads every stored walk. The live walk is drawn from `route`, which
+    /// starts empty each launch, so nothing is drawn twice.
+    private func loadSavedRoutes() async {
+        guard let segments = try? await routes.segments() else { return }
+        savedRoutes = segments.filter { $0.points.count > 1 }.map { RouteSimplifier.simplify($0.coordinates) }
+        savedRoutesVersion += 1
+    }
+
+    private func historyChanged() async {
+        route = []
+        if let tiles = try? await repository.allTiles() { fogLayer.replaceAll(tiles.map(\.id)) }
+        await loadSavedRoutes()
+        await refreshStats()
     }
 
     private func stateChanged(_ state: TrackerStateKind) {
