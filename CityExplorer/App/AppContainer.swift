@@ -27,6 +27,13 @@ final class AppContainer: RegionRepository {
     let fogLayer: FogLayer
     private(set) var achievementMonitor: AchievementMonitor!
 
+    /// App lifecycle changes, in order. Each scene-phase change used to start
+    /// its own Task, and unstructured Tasks may run out of order: "background"
+    /// at launch could arrive after "active" and leave the tracker in the
+    /// Background state while the app was on screen. One consumer keeps order.
+    private let lifecycle = AsyncStream.makeStream(of: Bool.self)
+    private var lifecycleTask: Task<Void, Never>?
+
     var tileRepository: any TileRepository { store.tileRepository }
     var routeRepository: any RouteRepository { store.routeRepository }
 
@@ -54,6 +61,31 @@ final class AppContainer: RegionRepository {
         achievementMonitor = AchievementMonitor(events: events, factory: achievementFactory, store: unlockStore,
                                                 notifications: notifications, settings: settings,
                                                 loadHierarchy: { [unowned self] in try await regionHierarchy() })
+    }
+
+    // MARK: Lifecycle
+
+    /// Starts tracking (restoring the last intent) and then applies lifecycle
+    /// changes strictly in the order they happened. Safe to call twice.
+    func startLifecycle() {
+        guard lifecycleTask == nil else { return }
+        let session = trackingSession
+        let events = lifecycle.stream
+        lifecycleTask = Task {
+            await session.activate()
+            for await isInBackground in events {
+                if isInBackground {
+                    await session.appDidEnterBackground()
+                } else {
+                    await session.appWillEnterForeground()
+                }
+            }
+        }
+    }
+
+    /// Called by the scene on every phase change.
+    func sceneChanged(isInBackground: Bool) {
+        lifecycle.continuation.yield(isInBackground)
     }
 
     // MARK: RegionRepository

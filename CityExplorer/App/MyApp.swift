@@ -10,10 +10,9 @@ struct MyApp: App {
             ContentView()
         }
         .onChange(of: scenePhase, initial: true) { _, phase in
-            let session = AppContainer.shared.trackingSession
             switch phase {
-            case .background: Task { await session.appDidEnterBackground() }
-            case .active: Task { await session.appWillEnterForeground() }
+            case .background: AppContainer.shared.sceneChanged(isInBackground: true)
+            case .active: AppContainer.shared.sceneChanged(isInBackground: false)
             default: break
             }
         }

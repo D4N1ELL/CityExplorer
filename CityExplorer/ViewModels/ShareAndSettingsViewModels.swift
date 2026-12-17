@@ -92,7 +92,10 @@ final class ShareCardViewModel {
             builder = builder.stat(Format.areaText(progress.exploredKm2, unit: settings.distanceUnit))
                 .stat(String(localized: "\(Format.count(progress.tileCount)) tiles"))
         case .overall:
-            tiles = hierarchy.countries.flatMap { $0.cities.flatMap(\.allTiles) + $0.otherTiles } + hierarchy.unresolvedTiles
+            // The map shows the home city: framing every explored place (cities
+            // far apart) would shrink the trails to nothing.
+            tiles = hierarchy.homeCityName.flatMap { hierarchy.city(named: $0)?.allTiles }
+                ?? hierarchy.countries.flatMap { $0.cities.flatMap(\.allTiles) + $0.otherTiles } + hierarchy.unresolvedTiles
             builder = builder.badge(String(localized: "All time · \(month)"))
                 .headline(Format.count(stats.tileCount)).caption(String(localized: "tiles discovered"))
                 .stat(Format.areaText(stats.exploredKm2, unit: settings.distanceUnit))
