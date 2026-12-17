@@ -1,0 +1,2959 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "%": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%"
+          }
+        }
+      }
+    },
+    "%@ of %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "%1$@ of %2$@"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ din %2$@"
+          }
+        }
+      }
+    },
+    "%@ tiles": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ zone"
+          }
+        }
+      }
+    },
+    "%@ tiles · %@ · %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "%1$@ tiles · %2$@ · %3$@"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ zone · %2$@ · %3$@"
+          }
+        }
+      }
+    },
+    "%@ · %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "%1$@ · %2$@"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ · %2$@"
+          }
+        }
+      }
+    },
+    "%@ · %@ of %@%%": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "%1$@ · %2$@ of %3$@%%"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ · %2$@ din %3$@%%"
+          }
+        }
+      }
+    },
+    "%@ · District": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ · Sector"
+          }
+        }
+      }
+    },
+    "%@ · Home city": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ · Orașul de acasă"
+          }
+        }
+      }
+    },
+    "%lld": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld"
+          }
+        }
+      }
+    },
+    "%lld left": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld left"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld left"
+                }
+              }
+            }
+          }
+        },
+        "ro": {
+          "variations": {
+            "plural": {
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld rămase"
+                }
+              },
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld rămasă"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld rămase"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld of %lld days": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "%1$lld of %2$lld days"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld din %2$lld zile"
+          }
+        }
+      }
+    },
+    "%lld of %lld unlocked": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "%1$lld of %2$lld unlocked"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld din %2$lld deblocate"
+          }
+        }
+      }
+    },
+    "%lld-day streak": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld-day streak"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld-day streak"
+                }
+              }
+            }
+          }
+        },
+        "ro": {
+          "variations": {
+            "plural": {
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Serie de %lld zile"
+                }
+              },
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Serie de %lld zi"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Serie de %lld de zile"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "**Finding the place name…** You're offline; it will appear when you reconnect.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "**Căutăm numele locului…** Ești offline; va apărea când te reconectezi."
+          }
+        }
+      }
+    },
+    "**Precise location is off.** Some streets may not clear.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "**Locația precisă e oprită.** Unele străzi s-ar putea să nu se descopere."
+          }
+        }
+      }
+    },
+    "**Tracking is paused.** Your map is kept; new streets won't clear until you resume.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "**Urmărirea e în pauză.** Harta rămâne; străzile noi nu se descoperă până nu reiei."
+          }
+        }
+      }
+    },
+    "**While the app was closed** you cleared %lld tiles in %@.": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "**While the app was closed** you cleared %1$lld tile in %2$@."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "**While the app was closed** you cleared %1$lld tiles in %2$@."
+                }
+              }
+            }
+          }
+        },
+        "ro": {
+          "variations": {
+            "plural": {
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "**Cât aplicația a fost închisă** ai descoperit %1$lld zone în %2$@."
+                }
+              },
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "**Cât aplicația a fost închisă** ai descoperit %1$lld zonă în %2$@."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "**Cât aplicația a fost închisă** ai descoperit %1$lld de zone în %2$@."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "**While the app was closed** you cleared %lld tiles.": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "**While the app was closed** you cleared %lld tile."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "**While the app was closed** you cleared %lld tiles."
+                }
+              }
+            }
+          }
+        },
+        "ro": {
+          "variations": {
+            "plural": {
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "**Cât aplicația a fost închisă** ai descoperit %lld zone."
+                }
+              },
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "**Cât aplicația a fost închisă** ai descoperit %lld zonă."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "**Cât aplicația a fost închisă** ai descoperit %lld de zone."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "**You haven't moved for 5 min.** Accuracy is lowered until you start walking.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "**Nu te-ai mișcat de 5 min.** Precizia e redusă până pornești din nou."
+          }
+        }
+      }
+    },
+    "+%@ tiles": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "+%@ zone"
+          }
+        }
+      }
+    },
+    "+%@%% today": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "+%@%% azi"
+          }
+        }
+      }
+    },
+    "0 of %lld · first one at 1 tile": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "0 din %lld · prima la 1 zonă"
+          }
+        }
+      }
+    },
+    "1,000 tiles": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1.000 de zone"
+          }
+        }
+      }
+    },
+    "10 cities": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "10 orașe"
+          }
+        }
+      }
+    },
+    "10,000 tiles": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "10.000 de zone"
+          }
+        }
+      }
+    },
+    "100 tiles": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "100 de zone"
+          }
+        }
+      }
+    },
+    "100,000 tiles": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "100.000 de zone"
+          }
+        }
+      }
+    },
+    "100-day streak": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Serie de 100 de zile"
+          }
+        }
+      }
+    },
+    "12.4%": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "12,4%"
+          }
+        }
+      }
+    },
+    "14-day streak": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Serie de 14 zile"
+          }
+        }
+      }
+    },
+    "25 cities": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "25 de orașe"
+          }
+        }
+      }
+    },
+    "25,000 tiles": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "25.000 de zone"
+          }
+        }
+      }
+    },
+    "3 cities": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "3 orașe"
+          }
+        }
+      }
+    },
+    "3 countries": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "3 țări"
+          }
+        }
+      }
+    },
+    "3-day streak": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Serie de 3 zile"
+          }
+        }
+      }
+    },
+    "30-day streak": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Serie de 30 de zile"
+          }
+        }
+      }
+    },
+    "5 cities": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "5 orașe"
+          }
+        }
+      }
+    },
+    "5 countries": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "5 țări"
+          }
+        }
+      }
+    },
+    "5,000 tiles": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "5.000 de zone"
+          }
+        }
+      }
+    },
+    "50,000 tiles": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "50.000 de zone"
+          }
+        }
+      }
+    },
+    "7-day streak": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Serie de 7 zile"
+          }
+        }
+      }
+    },
+    "A tenth of a district": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O zecime de sector"
+          }
+        }
+      }
+    },
+    "Achievement unlocked": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Realizare deblocată"
+          }
+        }
+      }
+    },
+    "Achievements": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Realizări"
+          }
+        }
+      }
+    },
+    "Across": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "În"
+          }
+        }
+      }
+    },
+    "Active": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Activă"
+          }
+        }
+      }
+    },
+    "All %@ districts": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toate sectoarele din %@"
+          }
+        }
+      }
+    },
+    "All discovered tiles and routes": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toate zonele și traseele descoperite"
+          }
+        }
+      }
+    },
+    "All location data was deleted. Tracking is paused.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toate datele de locație au fost șterse. Urmărirea e în pauză."
+          }
+        }
+      }
+    },
+    "All time · %@": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Total · %@"
+          }
+        }
+      }
+    },
+    "Allow “Always” location": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Permite locația „Întotdeauna”"
+          }
+        }
+      }
+    },
+    "Allowed": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Permis"
+          }
+        }
+      }
+    },
+    "Always allowed": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Permisă mereu"
+          }
+        }
+      }
+    },
+    "Any district": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Orice sector"
+          }
+        }
+      }
+    },
+    "A–Z": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A–Z"
+          }
+        }
+      }
+    },
+    "Back": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Înapoi"
+          }
+        }
+      }
+    },
+    "Balanced": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Echilibrat"
+          }
+        }
+      }
+    },
+    "Balanced mode": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mod echilibrat"
+          }
+        }
+      }
+    },
+    "Baseline": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Linie de bază"
+          }
+        }
+      }
+    },
+    "Battery saver": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Economie"
+          }
+        }
+      }
+    },
+    "Best week · %@": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cea mai bună săptămână · %@"
+          }
+        }
+      }
+    },
+    "Bring walks from another app": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adu plimbări din altă aplicație"
+          }
+        }
+      }
+    },
+    "Cancel": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anulează"
+          }
+        }
+      }
+    },
+    "Centre on my position": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Centrează pe poziția mea"
+          }
+        }
+      }
+    },
+    "Cities": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Orașe"
+          }
+        }
+      }
+    },
+    "Cities and districts": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Orașe și sectoare"
+          }
+        }
+      }
+    },
+    "Cities and districts you've explored": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Orașe și sectoare explorate"
+          }
+        }
+      }
+    },
+    "City": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oraș"
+          }
+        }
+      }
+    },
+    "City outlines from OpenStreetMap use the city name only": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Contururile orașelor din OpenStreetMap folosesc doar numele orașului"
+          }
+        }
+      }
+    },
+    "City revealed": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oraș descoperit"
+          }
+        }
+      }
+    },
+    "Close": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Închide"
+          }
+        }
+      }
+    },
+    "Closest to unlocking": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aproape de deblocare"
+          }
+        }
+      }
+    },
+    "Continue": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Continuă"
+          }
+        }
+      }
+    },
+    "Copied.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copiat."
+          }
+        }
+      }
+    },
+    "Copy": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copiază"
+          }
+        }
+      }
+    },
+    "Countries": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Țări"
+          }
+        }
+      }
+    },
+    "Daily streak": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Serie zilnică"
+          }
+        }
+      }
+    },
+    "Daily streak: %lld days": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Daily streak: %lld day"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Daily streak: %lld days"
+                }
+              }
+            }
+          }
+        },
+        "ro": {
+          "variations": {
+            "plural": {
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Serie zilnică: %lld zile"
+                }
+              },
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Serie zilnică: %lld zi"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Serie zilnică: %lld de zile"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Dark mode · glowing paths": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mod întunecat · trasee luminoase"
+          }
+        }
+      }
+    },
+    "Data and privacy": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Date și confidențialitate"
+          }
+        }
+      }
+    },
+    "Debug build": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Versiune de test"
+          }
+        }
+      }
+    },
+    "Default · Night in Dark Mode": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Implicit · Noapte în modul întunecat"
+          }
+        }
+      }
+    },
+    "Delete all data": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Șterge toate datele"
+          }
+        }
+      }
+    },
+    "Delete all location data": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Șterge toate datele de locație"
+          }
+        }
+      }
+    },
+    "Delete all location data?": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ștergi toate datele de locație?"
+          }
+        }
+      }
+    },
+    "Delete any time": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Șterge oricând"
+          }
+        }
+      }
+    },
+    "Deleting failed: %@": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ștergerea a eșuat: %@"
+          }
+        }
+      }
+    },
+    "Distance units": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unități de distanță"
+          }
+        }
+      }
+    },
+    "District list after the name loads": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lista sectoarelor după ce se încarcă numele"
+          }
+        }
+      }
+    },
+    "District outlines aren't available for this city yet, so only the total is shown.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Contururile sectoarelor nu sunt încă disponibile pentru acest oraș, așa că se afișează doar totalul."
+          }
+        }
+      }
+    },
+    "District share": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cota din sector"
+          }
+        }
+      }
+    },
+    "Districts": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sectoare"
+          }
+        }
+      }
+    },
+    "Districts fill up as you explore. Watch your city's percentage grow, keep a daily streak and unlock achievements.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sectoarele se umplu pe măsură ce explorezi. Urmărește cum crește procentul orașului, ține o serie zilnică și deblochează realizări."
+          }
+        }
+      }
+    },
+    "Download city outlines": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Descarcă contururile orașelor"
+          }
+        }
+      }
+    },
+    "Each theme changes the fog, your position marker and the map colours together.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fiecare temă schimbă împreună ceața, marcajul poziției și culorile hărții."
+          }
+        }
+      }
+    },
+    "Encrypted with iOS data protection": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Criptată cu protecția datelor iOS"
+          }
+        }
+      }
+    },
+    "Every discovered tile, city and achievement will be removed from this iPhone. This can't be undone.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toate zonele, orașele și realizările descoperite vor fi șterse de pe acest iPhone. Acțiunea nu poate fi anulată."
+          }
+        }
+      }
+    },
+    "Every street counts": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fiecare stradă contează"
+          }
+        }
+      }
+    },
+    "Explore your city": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Explorează-ți orașul"
+          }
+        }
+      }
+    },
+    "Explored": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Explorat"
+          }
+        }
+      }
+    },
+    "Explored area": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Suprafață explorată"
+          }
+        }
+      }
+    },
+    "Explored here": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Explorat aici"
+          }
+        }
+      }
+    },
+    "Explored · area": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Explorat · suprafață"
+          }
+        }
+      }
+    },
+    "Export failed: %@": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exportul a eșuat: %@"
+          }
+        }
+      }
+    },
+    "Export history": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exportă istoricul"
+          }
+        }
+      }
+    },
+    "First discovered": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Descoperit prima dată"
+          }
+        }
+      }
+    },
+    "First steps": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Primii pași"
+          }
+        }
+      }
+    },
+    "Half a district": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jumătate de sector"
+          }
+        }
+      }
+    },
+    "I've uncovered": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Am descoperit"
+          }
+        }
+      }
+    },
+    "Import GPX": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Importă GPX"
+          }
+        }
+      }
+    },
+    "Import past walks (GPX)": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Importă plimbări anterioare (GPX)"
+          }
+        }
+      }
+    },
+    "Imported %@ new tiles from %@ points.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Imported %1$@ new tiles from %2$@ points."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Au fost importate %1$@ zone noi din %2$@ puncte."
+          }
+        }
+      }
+    },
+    "Keeps clearing fog when your phone is in your pocket. You can pause it from the map.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Continuă să risipească ceața când telefonul e în buzunar. O poți pune pe pauză din hartă."
+          }
+        }
+      }
+    },
+    "Language": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Limbă"
+          }
+        }
+      }
+    },
+    "Last 8 weeks": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ultimele 8 săptămâni"
+          }
+        }
+      }
+    },
+    "Last visit": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ultima vizită"
+          }
+        }
+      }
+    },
+    "Last visit · %@": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ultima vizită · %@"
+          }
+        }
+      }
+    },
+    "Latest": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cea mai recentă"
+          }
+        }
+      }
+    },
+    "Location access off": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Accesul la locație e oprit"
+          }
+        }
+      }
+    },
+    "Location off": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Locație oprită"
+          }
+        }
+      }
+    },
+    "Location · Always": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Locație · Întotdeauna"
+          }
+        }
+      }
+    },
+    "Location · While using": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Locație · Când folosești aplicația"
+          }
+        }
+      }
+    },
+    "Low accuracy": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Precizie redusă"
+          }
+        }
+      }
+    },
+    "Map": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hartă"
+          }
+        }
+      }
+    },
+    "Map outlines © OpenStreetMap contributors (ODbL)": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Contururi © contribuitorii OpenStreetMap (ODbL)"
+          }
+        }
+      }
+    },
+    "Map themes": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Teme de hartă"
+          }
+        }
+      }
+    },
+    "Map with fog over undiscovered areas": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hartă cu ceață peste zonele nedescoperite"
+          }
+        }
+      }
+    },
+    "More": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mai mult"
+          }
+        }
+      }
+    },
+    "Most explored": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cele mai explorate"
+          }
+        }
+      }
+    },
+    "Most recent": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cele mai recente"
+          }
+        }
+      }
+    },
+    "New city: %@": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oraș nou: %@"
+          }
+        }
+      }
+    },
+    "New country": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Țară nouă"
+          }
+        }
+      }
+    },
+    "New district or city": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sector sau oraș nou"
+          }
+        }
+      }
+    },
+    "New district: %@": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sector nou: %@"
+          }
+        }
+      }
+    },
+    "Next page": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pagina următoare"
+          }
+        }
+      }
+    },
+    "Night": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Noapte"
+          }
+        }
+      }
+    },
+    "No account and no server. Your location history is encrypted on this iPhone, and you can pause or delete it at any time.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fără cont și fără server. Istoricul locațiilor e criptat pe acest iPhone și îl poți opri sau șterge oricând."
+          }
+        }
+      }
+    },
+    "No account needed": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nu e nevoie de cont"
+          }
+        }
+      }
+    },
+    "No account, never sent to a server": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fără cont, nu e trimisă niciodată pe un server"
+          }
+        }
+      }
+    },
+    "No cities yet": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Încă niciun oraș"
+          }
+        }
+      }
+    },
+    "No places yet": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Încă niciun loc"
+          }
+        }
+      }
+    },
+    "Not asked yet": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Încă necerută"
+          }
+        }
+      }
+    },
+    "Not started": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nepornită"
+          }
+        }
+      }
+    },
+    "Not tracking": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nu urmărește"
+          }
+        }
+      }
+    },
+    "Not tracking yet": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Încă nu urmărește"
+          }
+        }
+      }
+    },
+    "Notifications": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notificări"
+          }
+        }
+      }
+    },
+    "Numbers only": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Doar cifre"
+          }
+        }
+      }
+    },
+    "Off": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oprit"
+          }
+        }
+      }
+    },
+    "Old-map paper, ink fog": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hârtie de hartă veche, ceață de cerneală"
+          }
+        }
+      }
+    },
+    "On": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pornit"
+          }
+        }
+      }
+    },
+    "On device": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pe dispozitiv"
+          }
+        }
+      }
+    },
+    "On this iPhone": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pe acest iPhone"
+          }
+        }
+      }
+    },
+    "Only while using the app": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Doar când folosesc aplicația"
+          }
+        }
+      }
+    },
+    "Open Settings": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deschide Configurări"
+          }
+        }
+      }
+    },
+    "Open city": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deschide orașul"
+          }
+        }
+      }
+    },
+    "Open iOS Settings": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deschide Configurări iOS"
+          }
+        }
+      }
+    },
+    "Open the map": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deschide harta"
+          }
+        }
+      }
+    },
+    "Opens iOS Settings to change the app language": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deschide Configurări iOS pentru a schimba limba aplicației"
+          }
+        }
+      }
+    },
+    "Optional": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opțional"
+          }
+        }
+      }
+    },
+    "Page %lld of %lld": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Page %1$lld of %2$lld"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pagina %1$lld din %2$lld"
+          }
+        }
+      }
+    },
+    "Parchment": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pergament"
+          }
+        }
+      }
+    },
+    "Pause": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pauză"
+          }
+        }
+      }
+    },
+    "Pause tracking": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pune urmărirea pe pauză"
+          }
+        }
+      }
+    },
+    "Paused": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "În pauză"
+          }
+        }
+      }
+    },
+    "Paused · fog won't clear": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "În pauză · ceața nu se risipește"
+          }
+        }
+      }
+    },
+    "Precise": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Precis"
+          }
+        }
+      }
+    },
+    "Precise mode": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mod precis"
+          }
+        }
+      }
+    },
+    "Quarter of a district": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un sfert de sector"
+          }
+        }
+      }
+    },
+    "Removes every discovered tile, city and achievement from this iPhone. You'll be asked to confirm. This can't be undone.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Șterge toate zonele, orașele și realizările descoperite de pe acest iPhone. Ți se va cere confirmarea. Acțiunea nu poate fi anulată."
+          }
+        }
+      }
+    },
+    "Replay a GPX route": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Redă un traseu GPX"
+          }
+        }
+      }
+    },
+    "Replaying %lld points at %lld× speed.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Replaying %1$lld points at %2$lld× speed."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se redau %1$lld puncte la viteză %2$lld×."
+          }
+        }
+      }
+    },
+    "Resume": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reia"
+          }
+        }
+      }
+    },
+    "Resume tracking": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reia urmărirea"
+          }
+        }
+      }
+    },
+    "Reveals the streets you walk while the map is open.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Descoperă străzile pe care mergi cât timp harta e deschisă."
+          }
+        }
+      }
+    },
+    "Save image": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Salvează imaginea"
+          }
+        }
+      }
+    },
+    "Save or send": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Salvează sau trimite"
+          }
+        }
+      }
+    },
+    "Saved": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Salvat"
+          }
+        }
+      }
+    },
+    "Saved to Photos.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Salvat în Poze."
+          }
+        }
+      }
+    },
+    "Search": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Caută"
+          }
+        }
+      }
+    },
+    "Search cities": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Caută orașe"
+          }
+        }
+      }
+    },
+    "Search places": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Caută locuri"
+          }
+        }
+      }
+    },
+    "See all %lld": {
+      "localizations": {
+        "ro": {
+          "variations": {
+            "plural": {
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Vezi toate %lld"
+                }
+              },
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Vezi %lld"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Vezi toate cele %lld"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "See area": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vezi zona"
+          }
+        }
+      }
+    },
+    "See how much of your city you uncovered this week.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vezi cât din oraș ai descoperit săptămâna aceasta."
+          }
+        }
+      }
+    },
+    "Sends only a city's name to OpenStreetMap, once, so its explored percentage can be shown.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trimite o singură dată doar numele orașului către OpenStreetMap, ca să poată fi afișat procentul explorat."
+          }
+        }
+      }
+    },
+    "Settings": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Setări"
+          }
+        }
+      }
+    },
+    "Share": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Partajează"
+          }
+        }
+      }
+    },
+    "Share card": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Card de partajat"
+          }
+        }
+      }
+    },
+    "Share…": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Partajează…"
+          }
+        }
+      }
+    },
+    "Show less": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Arată mai puțin"
+          }
+        }
+      }
+    },
+    "Shows districts": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Afișează sectoarele"
+          }
+        }
+      }
+    },
+    "Simulated location for testing": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Locație simulată pentru testare"
+          }
+        }
+      }
+    },
+    "Since %@": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Din %@"
+          }
+        }
+      }
+    },
+    "Skip": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sari peste"
+          }
+        }
+      }
+    },
+    "Stationary": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Staționar"
+          }
+        }
+      }
+    },
+    "Stationary · saving battery": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Staționar · economisește bateria"
+          }
+        }
+      }
+    },
+    "Statistics": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Statistici"
+          }
+        }
+      }
+    },
+    "Stats": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Statistici"
+          }
+        }
+      }
+    },
+    "Stays on your phone": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rămâne pe telefon"
+          }
+        }
+      }
+    },
+    "Step 1": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pasul 1"
+          }
+        }
+      }
+    },
+    "Step 1 · allowed": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pasul 1 · permis"
+          }
+        }
+      }
+    },
+    "Step 1 · off": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pasul 1 · oprit"
+          }
+        }
+      }
+    },
+    "Step 2": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pasul 2"
+          }
+        }
+      }
+    },
+    "Step 2 · allowed": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pasul 2 · permis"
+          }
+        }
+      }
+    },
+    "Stone": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Piatră"
+          }
+        }
+      }
+    },
+    "Stop GPX replay": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oprește redarea GPX"
+          }
+        }
+      }
+    },
+    "Stored": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stocat"
+          }
+        }
+      }
+    },
+    "Sunday evening": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Duminică seara"
+          }
+        }
+      }
+    },
+    "Take a short walk. Your first city appears here as soon as its name is found, grouped by country.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fă o scurtă plimbare. Primul tău oraș apare aici imediat ce i se găsește numele, grupat pe țări."
+          }
+        }
+      }
+    },
+    "Tells you when you enter a new district or unlock an achievement.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Te anunță când intri într-un sector nou sau deblochezi o realizare."
+          }
+        }
+      }
+    },
+    "That GPX file couldn't be read.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fișierul GPX nu a putut fi citit."
+          }
+        }
+      }
+    },
+    "This week · %@ so far": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Săptămâna aceasta · %@ până acum"
+          }
+        }
+      }
+    },
+    "Tiles": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zone"
+          }
+        }
+      }
+    },
+    "Tiles discovered": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zone descoperite"
+          }
+        }
+      }
+    },
+    "Tiles per week": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zone pe săptămână"
+          }
+        }
+      }
+    },
+    "Today": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Azi"
+          }
+        }
+      }
+    },
+    "Today, %@": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Azi, %@"
+          }
+        }
+      }
+    },
+    "Tracking": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Urmărire"
+          }
+        }
+      }
+    },
+    "Tracking mode": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mod de urmărire"
+          }
+        }
+      }
+    },
+    "Tracking · also in background": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Urmărire · și în fundal"
+          }
+        }
+      }
+    },
+    "Tracking · in background": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Urmărire · în fundal"
+          }
+        }
+      }
+    },
+    "Two permissions to clear the fog": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Două permisiuni pentru a risipi ceața"
+          }
+        }
+      }
+    },
+    "Unlocked": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deblocate"
+          }
+        }
+      }
+    },
+    "W%lld": {
+      "comment": "Short week-number label on the chart",
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "S%lld"
+          }
+        }
+      }
+    },
+    "Walk or cycle through a street and the fog lifts there for good.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mergi pe jos sau cu bicicleta pe o stradă și ceața dispare acolo pentru totdeauna."
+          }
+        }
+      }
+    },
+    "Walk or cycle through a street and the fog lifts there for good. Every new block you pass becomes part of your map.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mergi pe jos sau cu bicicleta pe o stradă și ceața dispare acolo pentru totdeauna. Fiecare cartier nou prin care treci devine parte din harta ta."
+          }
+        }
+      }
+    },
+    "Walk somewhere new and it will show here.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mergi undeva nou și va apărea aici."
+          }
+        }
+      }
+    },
+    "Walking and cycling only": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Doar pe jos și cu bicicleta"
+          }
+        }
+      }
+    },
+    "Week": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Săptămâna"
+          }
+        }
+      }
+    },
+    "Weekly summary": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rezumat săptămânal"
+          }
+        }
+      }
+    },
+    "When one unlocks": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Când se deblochează una"
+          }
+        }
+      }
+    },
+    "When you first walk into one": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Când intri prima dată într-unul"
+          }
+        }
+      }
+    },
+    "While using": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Când folosești aplicația"
+          }
+        }
+      }
+    },
+    "Whole district": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sector întreg"
+          }
+        }
+      }
+    },
+    "With map": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cu hartă"
+          }
+        }
+      }
+    },
+    "Works in the background": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Funcționează în fundal"
+          }
+        }
+      }
+    },
+    "Works offline; place names fetched when online": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Funcționează offline; numele locurilor se preiau când ești online"
+          }
+        }
+      }
+    },
+    "Yesterday, %@": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ieri, %@"
+          }
+        }
+      }
+    },
+    "You just walked into %@, %@.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "You just walked into %1$@, %2$@."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tocmai ai intrat în %1$@, %2$@."
+          }
+        }
+      }
+    },
+    "Your city is hidden in fog": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Orașul tău e ascuns în ceață"
+          }
+        }
+      }
+    },
+    "Your first streets in %@ are on the map.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Primele tale străzi din %@ sunt pe hartă."
+          }
+        }
+      }
+    },
+    "Your location never leaves this iPhone. It's stored encrypted and you can delete it at any time.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Locația ta nu părăsește niciodată acest iPhone. E stocată criptat și o poți șterge oricând."
+          }
+        }
+      }
+    },
+    "Your map stays on this iPhone": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Harta ta rămâne pe acest iPhone"
+          }
+        }
+      }
+    },
+    "Your map stays yours": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Harta ta rămâne a ta"
+          }
+        }
+      }
+    },
+    "Your position": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Poziția ta"
+          }
+        }
+      }
+    },
+    "Your week in the fog": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Săptămâna ta în ceață"
+          }
+        }
+      }
+    },
+    "Your weekly progress shows here after your first walk.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Progresul săptămânal apare aici după prima plimbare."
+          }
+        }
+      }
+    },
+    "Zoom in": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mărește"
+          }
+        }
+      }
+    },
+    "Zoom out": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Micșorează"
+          }
+        }
+      }
+    },
+    "^[%lld city](inflect: true)": {
+      "localizations": {
+        "ro": {
+          "variations": {
+            "plural": {
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld orașe"
+                }
+              },
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld oraș"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld de orașe"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "^[%lld country](inflect: true)": {
+      "localizations": {
+        "ro": {
+          "variations": {
+            "plural": {
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld țări"
+                }
+              },
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld țară"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld de țări"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "^[%lld walk](inflect: true)": {
+      "localizations": {
+        "ro": {
+          "variations": {
+            "plural": {
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld plimbări"
+                }
+              },
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld plimbare"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld de plimbări"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "all time": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "în total"
+          }
+        }
+      }
+    },
+    "days": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "zile"
+          }
+        }
+      }
+    },
+    "explored": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "explorat"
+          }
+        }
+      }
+    },
+    "km": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "km"
+          }
+        }
+      }
+    },
+    "mi": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "mi"
+          }
+        }
+      }
+    },
+    "of %@": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "din %@"
+          }
+        }
+      }
+    },
+    "of %lld": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "din %lld"
+          }
+        }
+      }
+    },
+    "tiles": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "zone"
+          }
+        }
+      }
+    },
+    "tiles discovered": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "zone descoperite"
+          }
+        }
+      }
+    },
+    "unfog": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "unfog"
+          }
+        }
+      }
+    },
+    "unfog can't see your location. Turn on location access to clear new streets.": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "unfog nu îți vede locația. Pornește accesul la locație ca să descoperi străzi noi."
+          }
+        }
+      }
+    },
+    "your first walk counts": {
+      "localizations": {
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "prima plimbare contează"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}
